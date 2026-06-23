@@ -1,0 +1,120 @@
+/* ============================================================
+   KELİME SAVAŞI - STİL
+   ============================================================ */
+:root {
+  --bg: #0f1226;
+  --bg2: #1a1f3d;
+  --card: #232a4d;
+  --card-soft: #2c345e;
+  --text: #f1f3ff;
+  --muted: #9aa3c7;
+  --primary: #6c5ce7;
+  --ok: #2ecc71;
+  --bad: #e74c3c;
+  --gold: #f1c40f;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1200px 600px at 50% -10%, #2a3266 0%, var(--bg) 60%);
+  color: var(--text); min-height: 100vh; padding: 16px; display: flex; justify-content: center;
+}
+.app { width: 100%; max-width: 560px; }
+.screen { display: none; animation: fadeIn 0.35s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.brand { text-align: center; margin: 10px 0 20px; }
+.brand h1 { font-size: 40px; font-weight: 900; line-height: 1; letter-spacing: 2px; }
+.brand h1 span {
+  display: block; font-size: 40px;
+  background: linear-gradient(135deg, #6c5ce7, #00cec9, #fd79a8);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.tagline { color: var(--muted); margin-top: 8px; }
+
+.card { background: var(--card); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card h2 { font-size: 18px; margin-bottom: 14px; }
+.card.center { text-align: center; }
+.note { color: var(--muted); font-size: 14px; text-align: center; margin-bottom: 16px; line-height: 1.5; }
+.note b { color: var(--text); }
+.muted { color: var(--muted); }
+.muted.small, .small { font-size: 13px; }
+
+.setting-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #2e3563; }
+.setting-row:last-child { border-bottom: none; }
+.setting-row label { color: var(--muted); }
+.setting-row input { width: 140px; background: var(--bg2); border: 1px solid #343c69; color: var(--text); padding: 10px; border-radius: 10px; font-size: 16px; text-align: center; }
+.setting-row input:focus { outline: none; border-color: var(--primary); }
+
+.btn { border: none; border-radius: 14px; padding: 14px 20px; font-size: 16px; font-weight: 700; cursor: pointer; transition: transform 0.08s, filter 0.15s; color: #fff; }
+.btn:active { transform: scale(0.96); }
+.btn-lg { width: 100%; padding: 18px; font-size: 18px; }
+.btn-primary { background: linear-gradient(135deg, var(--primary), #00b0a8); }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-ghost { background: transparent; border: 1px dashed #4a5286; color: var(--muted); width: 100%; margin-top: 8px; }
+.btn-ghost:hover { border-color: var(--primary); color: var(--text); }
+
+.big-team { font-size: 38px; margin: 8px 0 14px; }
+.category-chip {
+  display: inline-block; background: linear-gradient(135deg, #2b3370, #3a3f7a);
+  padding: 14px 22px; border-radius: 14px; font-size: 24px; font-weight: 900;
+  margin: 10px 0 16px; border: 1px solid #4a5286;
+}
+.category-chip.small { font-size: 15px; padding: 8px 14px; margin: 0; }
+
+/* Oyun üst bar */
+.game-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+.timer { font-size: 42px; font-weight: 900; font-variant-numeric: tabular-nums; min-width: 70px; text-align: center; }
+.timer.danger { color: var(--bad); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { transform: scale(1.12); } }
+.pill { padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 15px; background: var(--card-soft); white-space: nowrap; }
+
+#word-form { margin-bottom: 8px; }
+#word-input {
+  width: 100%; background: var(--bg2); border: 2px solid #343c69; color: var(--text);
+  padding: 16px; border-radius: 14px; font-size: 20px; text-align: center; font-weight: 600;
+}
+#word-input:focus { outline: none; border-color: var(--primary); }
+.feedback { text-align: center; min-height: 24px; font-weight: 700; font-size: 15px; margin-bottom: 12px; }
+.feedback.ok { color: var(--ok); }
+.feedback.bad { color: var(--bad); }
+.feedback.gold { color: var(--gold); }
+
+.words-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.word-tag {
+  background: var(--card-soft); padding: 8px 14px; border-radius: 999px; font-weight: 600;
+  animation: pop 0.2s ease; display: flex; align-items: center; gap: 6px;
+}
+.word-tag.rare { background: rgba(241,196,15,0.16); color: var(--gold); border: 1px solid rgba(241,196,15,0.4); }
+.word-tag .pts { font-size: 12px; opacity: 0.8; font-weight: 800; }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Sonuç */
+.result-stats { display: flex; justify-content: center; gap: 16px; margin: 22px 0; }
+.stat { flex: 1; background: var(--bg2); border-radius: 14px; padding: 18px 8px; display: flex; flex-direction: column; gap: 4px; }
+.stat span { font-size: 36px; font-weight: 900; }
+.stat small { color: var(--muted); }
+.stat-ok span { color: var(--ok); }
+.stat-score span { color: var(--gold); }
+.found-recap { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 18px; }
+.found-recap span { background: var(--bg2); padding: 5px 10px; border-radius: 8px; font-size: 13px; color: var(--muted); }
+
+/* Final */
+.trophy { font-size: 76px; animation: bounce 1.2s infinite; }
+@keyframes bounce { 50% { transform: translateY(-12px); } }
+#winner-name { font-size: 30px; margin: 8px 0 4px; }
+.final-scoreboard { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+.final-row { display: flex; align-items: center; gap: 12px; }
+.final-name { width: 120px; font-weight: 700; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.final-bar { flex: 1; height: 12px; background: var(--bg2); border-radius: 999px; overflow: hidden; }
+.final-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--gold)); transition: width 0.6s ease; }
+.final-val { width: 44px; text-align: right; font-weight: 900; font-size: 20px; }
+
+@media (max-width: 480px) {
+  .brand h1, .brand h1 span { font-size: 32px; }
+  .timer { font-size: 34px; }
+  .category-chip { font-size: 20px; }
+}

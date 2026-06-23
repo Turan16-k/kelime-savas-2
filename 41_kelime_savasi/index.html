@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelime Savaşı</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ================= KURULUM ================= -->
+    <section id="setup-screen" class="screen active">
+      <header class="brand">
+        <h1>KELİME<span>SAVAŞI</span></h1>
+        <p class="tagline">Kategoriyi gör, beynini yak, en çok kelimeyi sen yaz!</p>
+      </header>
+
+      <div class="card">
+        <h2>Oyuncular</h2>
+        <div class="setting-row">
+          <label for="p1-name">1. Oyuncu</label>
+          <input type="text" id="p1-name" value="Oyuncu 1" maxlength="14" />
+        </div>
+        <div class="setting-row">
+          <label for="p2-name">2. Oyuncu</label>
+          <input type="text" id="p2-name" value="Oyuncu 2" maxlength="14" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ayarlar</h2>
+        <div class="setting-row">
+          <label for="rounds">Tur sayısı</label>
+          <input type="number" id="rounds" min="1" max="10" value="3" />
+        </div>
+        <div class="setting-row">
+          <label for="duration">Tur süresi (saniye)</label>
+          <input type="number" id="duration" min="15" max="120" value="40" />
+        </div>
+      </div>
+
+      <p class="note">Aynı kategoride iki oyuncu <b>sırayla</b> oynar. Telefonu sıradakine
+        verirken diğeri ekrandan uzaklaşsın!</p>
+
+      <button id="start-game-btn" class="btn btn-primary btn-lg">Başla</button>
+    </section>
+
+    <!-- ================= HAZIRLIK ================= -->
+    <section id="ready-screen" class="screen">
+      <div class="card center">
+        <p class="muted">Tur <span id="ready-round">1</span> · Sıradaki oyuncu</p>
+        <h2 id="ready-player" class="big-team">Oyuncu</h2>
+        <p class="muted">Kategori:</p>
+        <div class="category-chip" id="ready-category">Kategori</div>
+        <p class="muted small">Hazır olunca başlat. Süre dolunca tur biter.</p>
+        <button id="begin-turn-btn" class="btn btn-primary btn-lg">Turu Başlat</button>
+      </div>
+    </section>
+
+    <!-- ================= OYUN ================= -->
+    <section id="play-screen" class="screen">
+      <div class="game-top">
+        <div class="category-chip small" id="play-category">Kategori</div>
+        <div class="timer" id="timer">40</div>
+        <div class="pill" id="score-pill">0 puan</div>
+      </div>
+
+      <form id="word-form" autocomplete="off">
+        <input type="text" id="word-input" placeholder="Kelime yaz, Enter'a bas…" autocomplete="off" autocapitalize="off" />
+      </form>
+      <div class="feedback" id="feedback">&nbsp;</div>
+
+      <div class="words-list" id="words-list"></div>
+    </section>
+
+    <!-- ================= TUR ARASI / SONUÇ ================= -->
+    <section id="result-screen" class="screen">
+      <div class="card center">
+        <h2 id="result-title">Tur Bitti!</h2>
+        <p class="muted" id="result-player">Oyuncu</p>
+        <div class="result-stats">
+          <div class="stat stat-ok"><span id="res-count">0</span><small>Kelime</small></div>
+          <div class="stat stat-score"><span id="res-points">0</span><small>Puan</small></div>
+        </div>
+        <div class="found-recap" id="found-recap"></div>
+        <button id="result-next-btn" class="btn btn-primary btn-lg">Devam</button>
+      </div>
+    </section>
+
+    <!-- ================= KAZANAN ================= -->
+    <section id="winner-screen" class="screen">
+      <div class="card center">
+        <div class="trophy">🏆</div>
+        <h2 id="winner-name">Kazanan</h2>
+        <div class="final-scoreboard" id="final-scoreboard"></div>
+        <button id="play-again-btn" class="btn btn-primary btn-lg">Yeniden Oyna</button>
+        <button id="back-setup-btn" class="btn btn-ghost">Ayarlara Dön</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="words.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
